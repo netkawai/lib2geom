@@ -80,9 +80,9 @@ find_intersections_bezier_recursive( std::vector<std::pair<double, double> > &xs
 void OldBezier::split(double t, OldBezier &left, OldBezier &right) const {
     const unsigned sz = p.size();
     //Geom::Point Vtemp[sz][sz];
-    std::vector< std::vector< Geom::Point > > Vtemp;
+    std::vector<std::vector<Geom::Point>> Vtemp(sz);
     for (size_t i = 0; i < sz; ++i )
-        Vtemp[i].reserve(sz);
+        Vtemp[i].resize(sz);
 
     /* Copy control points	*/
     std::copy(p.begin(), p.end(), Vtemp[0].begin());

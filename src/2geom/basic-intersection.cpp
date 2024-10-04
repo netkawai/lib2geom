@@ -114,7 +114,7 @@ void split(vector<Point> const &p, double t,
     //Geom::Point Vtemp[sz][sz];
     vector<vector<Point> > Vtemp(sz);
     for ( size_t i = 0; i < sz; ++i )
-        Vtemp[i].reserve(sz);
+        Vtemp[i].resize(sz);
 
     /* Copy control points	*/
     std::copy(p.begin(), p.end(), Vtemp[0].begin());
