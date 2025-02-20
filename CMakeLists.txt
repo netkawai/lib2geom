@@ -106,7 +106,7 @@ if(WITH_COVERAGE)
         "${PROJECT_SOURCE_DIR}/src/py2geom/*"
         "${PROJECT_SOURCE_DIR}/src/toys/*"
         "${PROJECT_SOURCE_DIR}/include/toys/*")
-    setup_target_for_coverage_gcovr_xml(NAME coverage_xml EXECUTABLE ctest)
+    setup_target_for_coverage_gcovr_xml(NAME coverage_xml EXECUTABLE ctest --output-on-failure)
     setup_target_for_coverage_gcovr_html(NAME coverage_html EXECUTABLE ctest)
     append_coverage_compiler_flags()
 endif()
