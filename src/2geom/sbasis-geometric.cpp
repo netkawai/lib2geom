@@ -472,6 +472,7 @@ void Geom::length_integrating(D2<SBasis> const &B, double &result, double &abs_e
         
     abs_error += err;
     result += quad_result;
+    gsl_integration_workspace_free(w);
 }
 
 /** Calculates the length of a D2<SBasis> through gsl integration.
