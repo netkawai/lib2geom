@@ -32,8 +32,12 @@
  */
 
 #include "testing.h"
+
 #include <2geom/elliptical-arc.h>
+#include <2geom/exception.h>
+#include <2geom/line.h>
 #include <glib.h>
+#include <optional>
 
 using namespace Geom;
 
@@ -322,4 +326,132 @@ TEST(EllipticalArcTest, ArcFitRoundtrip)
         EXPECT_TRUE(arc.isNear(testArc, precision));
     }
 }
+
+struct ArcFittingTestCase {
+    struct {
+        Line initial_line;
+        Line final_line;
+        Point intermediate_point;
+    } input;
+    std::optional<EllipticalArc> expected; // empty if an exception is expected
+};
+
+const ArcFittingTestCase arc_fitting_test_cases[] = {
+    ArcFittingTestCase{ // Right semicircle
+        .input = {
+            .initial_line = Line({0.0, 1.0}, {1.0, 1.0}), // Horizontal line at Y = 1
+            .final_line = Line({0.0, -1.0}, {-1.0, -1.0}), // Horizontal line at Y = -1
+            .intermediate_point = {1.0, 0.0}
+        },
+        .expected = EllipticalArc{{0.0, 1.0}, {1.0, 1.0}, 0.0, true, false, {0.0, -1.0}}
+    },
+    ArcFittingTestCase{ // Left semicircle
+        .input = {
+            .initial_line = Line({0.0, 1.0}, {1.0, 1.0}),
+            .final_line = Line({0.0, -1.0}, {-1.0, -1.0}),
+            .intermediate_point = {-1.0, 0.0}
+        },
+        .expected = EllipticalArc{{0.0, 1.0}, {1.0, 1.0}, 0.0, false, false, {0.0, -1.0}}
+    },
+    ArcFittingTestCase{ // Right horizontal semiellipse
+        .input = {
+            .initial_line = Line({0.0, 1.0}, {1.0, 1.0}),
+            .final_line = Line({0.0, -1.0}, {-1.0, -1.0}),
+            .intermediate_point = {20.0, 0.0}
+        },
+        .expected = EllipticalArc{{0.0, 1.0}, {20.0, 1.0}, 0.0, true, false, {0.0, -1.0}}
+    },
+    ArcFittingTestCase{ // Left horizontal semiellipse
+        .input = {
+            .initial_line = Line({0.0, 1.0}, {1.0, 1.0}),
+            .final_line = Line({0.0, -1.0}, {-1.0, -1.0}),
+            .intermediate_point = {-20.0, 0.0}
+        },
+        .expected = EllipticalArc{{0.0, 1.0}, {20.0, 1.0}, 0.0, false, false, {0.0, -1.0}}
+    },
+    ArcFittingTestCase{ // 3/4 of a circle
+        .input = {
+            .initial_line = Line({0.0, 1.0}, {1.0, 1.0}), // Horizontal line at Y = 1
+            .final_line = Line({-1.0, 0.0}, {-1.0, 1.0}), // Vertical line at X = -1
+            .intermediate_point = {1.0, 0.0}
+        },
+        .expected = EllipticalArc{{0.0, 1.0}, {1.0, 1.0}, 0.0, true, false, {-1.0, 0.0}}
+    },
+    ArcFittingTestCase{
+        .input = {
+            .initial_line = Line({0.0, 1.0}, {1.0, 1.0}),
+            .final_line = Line({0.0, -1.0}, {1.0, -1.0}), // parallel horizontal lines
+            .intermediate_point = {0.0, 1.1} // outside of the sandwich - no fit possible
+        },
+        .expected = {}
+    },
+    ArcFittingTestCase{
+        .input = {
+            .initial_line = Line({0.0, 0.0}, {1.0, 0.0}), // Y axis
+            .final_line = Line({0.0, 0.0}, {0.0, 1.0}), // X axis
+            .intermediate_point = {0.0, 0.0} // origin
+        },
+        .expected = {} // everything is degenerate
+    },
+    ArcFittingTestCase{
+        .input = {
+            .initial_line = Line({0.0, 0.0}, {0.0, 1.0}), // X axis
+            .final_line = Line({0.0, 0.0}, {0.0, 1.0}), // X axis again!
+            .intermediate_point = {1.0, 0.0}
+        },
+        .expected = {}
+    },
+    ArcFittingTestCase{
+        .input = {
+            .initial_line = Line({0.0, 1.0}, {1.0, 1.0}), // Horizontal line at Y = 1
+            .final_line = Line({0.0, -1.0}, {-1.0, -1.0}), // Horizontal line at Y = -1
+            .intermediate_point = {0.0, 1.0} // Initial point!
+        },
+        .expected = {}
+    },
+    ArcFittingTestCase{
+        .input = {
+            .initial_line = Line({0.0, 1.0}, {1.0, 1.0}), // Horizontal line at Y = 1
+            .final_line = Line({0.0, -1.0}, {-1.0, -1.0}), // Horizontal line at Y = -1
+            .intermediate_point = {0.0, -1.0} // Final point!
+        },
+        .expected = {}
+    },
+    ArcFittingTestCase{
+        .input = {
+            .initial_line = Line({0.0, 1.0}, {1.0, 0.0}),
+            .final_line = Line({0.0, 1.0}, {1.0, 0.0}), // Same line twice
+            .intermediate_point = {0.0, 0.0}
+        },
+        .expected = {} // Solution not unique
+    },
+    ArcFittingTestCase{
+        .input = {
+            .initial_line = Line({0.0, 1.0}, {1.0, 0.0}),
+            .final_line = Line({0.0, -1.0}, {1.0, 0.0}), // lines intersect at (1, 0)
+            .intermediate_point = {1.1, 0.0} // Point is on the wrong side
+        },
+        .expected = {} // No ellipse can cross its tangents
+    },
+};
+
+struct EllipticalArcFittingTest : ::testing::TestWithParam<ArcFittingTestCase> {};
+
+TEST_P(EllipticalArcFittingTest, ArcFittingSpecificCase)
+{
+    constexpr double precision = 1e-9;
+    auto const &tc = GetParam();
+    if (tc.expected) {
+        EXPECT_TRUE(EllipticalArc::from_tangents_and_point(tc.input.initial_line, tc.input.intermediate_point,
+                                                           tc.input.final_line)
+                        .isNear(*tc.expected, precision));
+    } else {
+        EXPECT_THROW(EllipticalArc::from_tangents_and_point(tc.input.initial_line, tc.input.intermediate_point,
+                                                            tc.input.final_line),
+                     RangeError);
+    }
+}
+
+INSTANTIATE_TEST_SUITE_P(EllipticalArcFittingTests, EllipticalArcFittingTest,
+                         ::testing::ValuesIn(arc_fitting_test_cases));
 #endif // HAVE_GSL
