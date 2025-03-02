@@ -277,3 +277,49 @@ TEST(EllipticalArcTest, ExpandToTransformedTest)
         test_curve(EllipticalArc(Point(1, 0), 0.0, 0.0, 0.0, false, false, Point(1, 0)), b);
     }
 }
+
+#ifdef HAVE_GSL
+/// Test that an arc can be recovered from its endpoints, end tangent lines and an interior point.
+TEST(EllipticalArcTest, ArcFitRoundtrip)
+{
+    g_random_set_seed(0xB747A380);
+    constexpr double relative_precision = 0.001;
+
+    auto const generate_pseudorandom_point = [] {
+        return Point(g_random_double_range(-1000.0, 1000.0), g_random_double_range(-1000.0, 1000.0));
+    };
+
+    auto const generate_pseudorandom_arc = [&] {
+        auto const initial_point = generate_pseudorandom_point();
+        auto const final_point = generate_pseudorandom_point();
+
+        // Make sure that both rays are large enough so the arc doesn't degenerate to a chord
+        double const dist = distance(initial_point, final_point);
+        auto const rays =
+            Point(g_random_double_range(2.0 * dist, 40.0 * dist), g_random_double_range(2.0 * dist, 40.0 * dist));
+        return EllipticalArc(initial_point, rays, g_random_double_range(-M_PI, M_PI), g_random_boolean(),
+                             g_random_boolean(), final_point);
+    };
+
+    auto const L_infty = [](Point const &pt) { return std::max(std::abs(pt.x()), std::abs(pt.y())); };
+
+    for (unsigned _ = 0; _ < 10'000; ++_) {
+        auto const arc = generate_pseudorandom_arc();
+
+        auto const initial_point = arc.initialPoint();
+        auto const final_point = arc.finalPoint();
+        double const precision = std::max(L_infty(initial_point), L_infty(final_point)) * relative_precision;
+
+        auto const initial_tangent = arc.pointAndDerivatives(0.0, 1).back();
+        auto const initial_line = Line::from_origin_and_vector(initial_point, initial_tangent);
+
+        auto const final_tangent = arc.pointAndDerivatives(1.0, 1).back();
+        auto const final_line = Line::from_origin_and_vector(final_point, final_tangent);
+
+        auto const intermediate_point = arc.pointAt(g_random_double_range(0.2, 0.8));
+
+        auto const testArc = EllipticalArc::from_tangents_and_point(initial_line, intermediate_point, final_line);
+        EXPECT_TRUE(arc.isNear(testArc, precision));
+    }
+}
+#endif // HAVE_GSL

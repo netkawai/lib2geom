@@ -7,7 +7,7 @@
  *    MenTaLguY <mental@rydia.net>
  *    Marco Cecchetti <mrcekets at gmail.com>
  *    Krzysztof Kosiński <tweenk.pl@gmail.com>
- * 
+ *
  * Copyright 2007-2009 Authors
  *
  * This library is free software; you can redistribute it and/or
@@ -46,8 +46,8 @@
 #include <2geom/sbasis-curve.h>  // for non-native methods
 #include <2geom/utils.h>
 
-namespace Geom 
-{
+namespace Geom {
+class Line;
 
 class EllipticalArc : public Curve
 {
@@ -284,7 +284,20 @@ public:
         }
         return allNearestTimes(p, from, to).front();
     }
-#endif
+    /**
+     * Build an EllipticalArc passing through the origin of the specified initial tangent line,
+     * then through the specified point, and terminating at the origin of the specified final tangent line.
+     *
+     * @param initial_tangent  A line which the arc should be tangent to at its initial point.
+     * @param point_on_arc     A point which the arc should pass through.
+     * @param final_tangent    A line which the arc should be tangent to at its final point.
+     *
+     * @return An arc from initial_tangent.origin() to final_tangent.origin() passing through point_on_arc.
+     * @throws RangeError exception if no such arc can be found.
+     */
+    static EllipticalArc from_tangents_and_point(Line const &initial_tangent, Point const &point_on_arc,
+                                                 Line const &final_tangent);
+#endif // HAVE_GSL
     std::vector<CurveIntersection> intersect(Curve const &other, Coord eps=EPSILON) const override;
     int degreesOfFreedom() const override { return 7; }
     Curve *derivative() const override;
