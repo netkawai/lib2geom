@@ -345,6 +345,19 @@ void Path::clear()
     _closed = false;
 }
 
+Coord Path::length(Coord tolerance) const
+{
+    Coord res = 0;
+    if (empty()) { return res;  }
+    Coord tol = tolerance / size_default();
+    for (auto const &curve : *this) {
+        if (!curve.isDegenerate()) {
+            res += curve.length(tol);
+        }
+    }
+    return res;
+}
+
 OptRect Path::boundsFast() const
 {
     OptRect bounds;

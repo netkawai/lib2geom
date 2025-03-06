@@ -1006,6 +1006,15 @@ TEST_F(PathTest, SetInitial) {
     EXPECT_EQ(path.finalPoint(), line.finalPoint());
 }
 
+TEST_F(PathTest, Length) {
+    EXPECT_NEAR(p_single.length(), 0, 1e-3);
+    EXPECT_NEAR(p_open.length(), 15, 1e-3);
+    EXPECT_NEAR(line.length(), 1, 1e-3);
+    EXPECT_NEAR(square.length(), 4, 1e-3);
+    EXPECT_NEAR(circle.length(), 9 * M_PI, 1e-3);
+    EXPECT_NEAR(cmds.length(), 962.32, 1e-2);
+}
+
 /*
   Local Variables:
   mode:c++

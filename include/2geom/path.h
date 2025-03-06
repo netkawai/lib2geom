@@ -514,6 +514,14 @@ public:
      * The stitching flag remains unchanged. */
     void clear();
 
+    /** @brief Calculates the length of the path by adding up the lengths of all curves in the path.
+     *         If the path is open, the closing segment is omitted
+     * 
+     *  @param tolerance Maximum allowed error - smaller values will slow down the calculation
+     * 
+     *  @return The approximate length of the path within the tolerance */
+    Coord length(Coord tolerance = 0.001) const;
+
     /** @brief Get the approximate bounding box.
      * The rectangle returned by this method will contain all the curves, but it's not
      * guaranteed to be the smallest possible one */
