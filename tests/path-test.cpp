@@ -39,6 +39,7 @@ protected:
         p_closed.close(true);
         p_add = string_to_path("M -1,6 L 6,6");
         p_single = string_to_path("M 0,0");
+        p_a3Bezier = string_to_path("m 0,0 c 0,0 80,80 100,0"); // asymmetric cubic bezier
 
         p_open.setStitching(true);
         p_closed.setStitching(true);
@@ -46,7 +47,7 @@ protected:
 
     // Objects declared here can be used by all tests in the test case for Foo.
     Path line, square, circle, arcs, diederik, cmds;
-    Path p_open, p_closed, p_add, p_single;
+    Path p_open, p_closed, p_add, p_single, p_a3Bezier;
 };
 
 TEST_F(PathTest, CopyConstruction) {
@@ -1013,6 +1014,23 @@ TEST_F(PathTest, Length) {
     EXPECT_NEAR(square.length(), 4, 1e-3);
     EXPECT_NEAR(circle.length(), 9 * M_PI, 1e-3);
     EXPECT_NEAR(cmds.length(), 962.32, 1e-2);
+}
+
+TEST_F(PathTest, MidTime) {
+    PathTime midTime = p_single.midTime();
+    EXPECT_TRUE((midTime.curve_index == 0) && (midTime.t == 0.0));
+    midTime = p_open.midTime();
+    EXPECT_TRUE((midTime.curve_index == 1) && (midTime.t == 0.5));
+    midTime = line.midTime();
+    EXPECT_TRUE((midTime.curve_index == 0) && (midTime.t == 0.5));
+    midTime = square.midTime();
+    EXPECT_TRUE((midTime.curve_index == 1) && (midTime.t == 1));
+    midTime = circle.midTime();
+    EXPECT_TRUE((midTime.curve_index == 0) && (midTime.t == 1));
+    midTime = cmds.midTime(1e-3);
+    EXPECT_NEAR(cmds.portion(PathTime(0,0), midTime).length(), cmds.portion(midTime, PathTime(cmds.size_default() - 1,1)).length(), 1e-3);
+    midTime = p_a3Bezier.midTime(1e-3);
+    EXPECT_NEAR(p_a3Bezier.portion(PathTime(0,0), midTime).length(), p_a3Bezier.portion(midTime, PathTime(0,1)).length(), 1e-3);
 }
 
 /*

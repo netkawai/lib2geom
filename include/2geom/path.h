@@ -522,6 +522,15 @@ public:
      *  @return The approximate length of the path within the tolerance */
     Coord length(Coord tolerance = 0.001) const;
 
+    /** @brief Calculates the time of the point in the middle of the path along the length.
+     *  The time will correspond to the point that if used to split the path, the resulting 2
+     *  paths would have the same length.
+     * 
+     *  @param tolerance Maximum allowed error - smaller values will slow down the calculation
+     * 
+     *  @return Returns the PathTime corresponding to the point in the middle of the path */
+    PathTime midTime(Coord tolerance = 0.01) const;
+
     /** @brief Get the approximate bounding box.
      * The rectangle returned by this method will contain all the curves, but it's not
      * guaranteed to be the smallest possible one */
