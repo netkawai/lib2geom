@@ -467,11 +467,18 @@ void Geom::length_integrating(D2<SBasis> const &B, double &result, double &abs_e
     double quad_result, err;
     /* We could probably use the non adaptive code here if we removed any cusps first. */
          
-    gsl_integration_qag (&F, 0, 1, 0, tol, 20, 
+    int status = gsl_integration_qag (&F, 0, 1, 0, tol, 20, 
                          GSL_INTEG_GAUSS21, w, &quad_result, &err);
-        
+
     abs_error += err;
     result += quad_result;
+
+    if (status) {
+        // handle gsl failure by returning NaN
+        result = std::numeric_limits<double>::quiet_NaN();
+        abs_error = std::numeric_limits<double>::infinity();
+    }
+        
     gsl_integration_workspace_free(w);
 }
 
