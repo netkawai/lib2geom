@@ -35,6 +35,7 @@ polynomial-test
 rect-test
 sbasis-test
 self-intersections-test
+arithmetic-interval-test
 )
 
 foreach(source ${2GEOM_GTESTS_SRC})
