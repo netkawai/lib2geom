@@ -79,115 +79,115 @@ public:
     }
 
     // Arithmetic operators
-    inline ArithmeticInterval operator+(const ArithmeticInterval& other) const {
+    ArithmeticInterval operator+(const ArithmeticInterval& other) const {
         ArithmeticInterval result;
         result._interval = _interval + other._interval;
         return result;
     }
 
-    inline ArithmeticInterval operator-(const ArithmeticInterval& other) const {
+    ArithmeticInterval operator-(const ArithmeticInterval& other) const {
         ArithmeticInterval result;
         result._interval = _interval - other._interval;
         return result;
     }
 
-    inline ArithmeticInterval operator*(const ArithmeticInterval& other) const {
+    ArithmeticInterval operator*(const ArithmeticInterval& other) const {
         ArithmeticInterval result;
         result._interval = _interval * other._interval;
         return result;
     }
 
-    inline ArithmeticInterval operator/(const ArithmeticInterval& other) const {
+    ArithmeticInterval operator/(const ArithmeticInterval& other) const {
         ArithmeticInterval result;
         result._interval = _interval / other._interval;
         return result;
     }
 
-    inline ArithmeticInterval operator+(Coord scalar) const {
+    ArithmeticInterval operator+(Coord scalar) const {
         ArithmeticInterval result;
         result._interval = _interval + scalar;
         return result;
     }
 
-    inline ArithmeticInterval operator-(Coord scalar) const {
+    ArithmeticInterval operator-(Coord scalar) const {
         ArithmeticInterval result;
         result._interval = _interval - scalar;
         return result;
     }
 
-    inline ArithmeticInterval operator*(Coord scalar) const {
+    ArithmeticInterval operator*(Coord scalar) const {
         ArithmeticInterval result;
         result._interval = _interval * scalar;
         return result;
     }
 
-    inline ArithmeticInterval operator/(Coord scalar) const {
+    ArithmeticInterval operator/(Coord scalar) const {
         ArithmeticInterval result;
         result._interval = _interval / scalar;
         return result;
     }
 
     // Comparison operators
-    inline bool operator==(const ArithmeticInterval& other) const {
+    bool operator==(const ArithmeticInterval& other) const {
         return equal(_interval, other._interval);
     }
 
-    inline bool operator!=(const ArithmeticInterval& other) const {
+    bool operator!=(const ArithmeticInterval& other) const {
         return !(equal(_interval, other._interval));
     }
 
-    inline bool operator<(const ArithmeticInterval& other) const {
+    bool operator<(const ArithmeticInterval& other) const {
         return boost::numeric::interval_lib::cerlt(_interval, other._interval);
     }
 
-    inline bool operator<=(const ArithmeticInterval& other) const {
+    bool operator<=(const ArithmeticInterval& other) const {
         return boost::numeric::interval_lib::cerle(_interval, other._interval);
     }
 
-    inline bool operator>(const ArithmeticInterval& other) const {
+    bool operator>(const ArithmeticInterval& other) const {
         return boost::numeric::interval_lib::cergt(_interval, other._interval);
     }
 
-    inline bool operator>=(const ArithmeticInterval& other) const {
+    bool operator>=(const ArithmeticInterval& other) const {
         return boost::numeric::interval_lib::cerge(_interval, other._interval);
     }
 
-    inline ArithmeticInterval& operator+=(const ArithmeticInterval& other) {
+    ArithmeticInterval& operator+=(const ArithmeticInterval& other) {
         _interval += other._interval;
         return *this;
     }
 
-    inline ArithmeticInterval& operator-=(const ArithmeticInterval& other) {
+    ArithmeticInterval& operator-=(const ArithmeticInterval& other) {
         _interval -= other._interval;
         return *this;
     }
 
-    inline ArithmeticInterval& operator*=(const ArithmeticInterval& other) {
+    ArithmeticInterval& operator*=(const ArithmeticInterval& other) {
         _interval *= other._interval;
         return *this;
     }
 
-    inline ArithmeticInterval& operator/=(const ArithmeticInterval& other) {
+    ArithmeticInterval& operator/=(const ArithmeticInterval& other) {
         _interval /= other._interval;
         return *this;
     }
 
-    inline ArithmeticInterval& operator+=(Coord scalar) {
+    ArithmeticInterval& operator+=(Coord scalar) {
         _interval += scalar;
         return *this;
     }
 
-    inline ArithmeticInterval& operator-=(Coord scalar) {
+    ArithmeticInterval& operator-=(Coord scalar) {
         _interval -= scalar;
         return *this;
     }
 
-    inline ArithmeticInterval& operator*=(Coord scalar) {
+    ArithmeticInterval& operator*=(Coord scalar) {
         _interval *= scalar;
         return *this;
     }
 
-    inline ArithmeticInterval& operator/=(Coord scalar) {
+    ArithmeticInterval& operator/=(Coord scalar) {
         _interval /= scalar;
         return *this;
     }
