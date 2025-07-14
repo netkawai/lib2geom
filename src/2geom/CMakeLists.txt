@@ -191,10 +191,11 @@ target_include_directories(2geom
 
 target_link_libraries(2geom
     PUBLIC
-        ${GLIB_LIBRARIES}
-        ${GSL_LIBRARIES}
-        ${CAIRO_LIBRARIES}
+        ${GLIB_LINK_LIBRARIES}
+        ${GSL_LINK_LIBRARIES}
+        ${CAIRO_LINK_LIBRARIES}
         ${DoubleConversion_LIBRARIES}
+        Boost::headers
     )
 
 set_target_properties(2geom PROPERTIES SOVERSION "${2GEOM_ABI_VERSION}")

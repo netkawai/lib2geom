@@ -34,7 +34,6 @@
 #include <iomanip>
 #include <2geom/coord.h>
 #include <2geom/svg-path-writer.h>
-#include <glib.h>
 
 namespace Geom {
 

@@ -299,7 +299,6 @@ void filter_line_segment_intersections(std::vector<ShapeIntersection> &xs, bool 
 
 void filter_ray_intersections(std::vector<ShapeIntersection> &xs, bool a, bool b)
 {
-    Interval unit(0, 1);
     std::vector<ShapeIntersection>::reverse_iterator i = xs.rbegin(), last = xs.rend();
     while (i != last) {
         if ((a && i->first < 0) || (b && i->second < 0)) {

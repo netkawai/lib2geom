@@ -722,7 +722,6 @@ OptInterval clip<collinear_normal_tag> (std::vector<Point> const& A,
 const double MAX_PRECISION = 1e-8;
 const double MIN_CLIPPED_SIZE_THRESHOLD = 0.8;
 const Interval UNIT_INTERVAL(0,1);
-const OptInterval EMPTY_INTERVAL;
 const Interval H1_INTERVAL(0, 0.5);
 const Interval H2_INTERVAL(nextafter(0.5, 1.0), 1.0);
 

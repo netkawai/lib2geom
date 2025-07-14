@@ -44,7 +44,7 @@
 namespace Geom {
 
 
-#line 48 "svg-path-parser.cpp"
+#line 45 "svg-path-parser.cpp"
 static const char _svg_path_actions[] = {
 	0, 1, 0, 1, 1, 1, 2, 1, 
 	3, 1, 4, 1, 5, 1, 15, 2, 
@@ -1109,7 +1109,7 @@ void SVGPathParser::reset() {
     _curve = NULL;
 
     
-#line 1113 "svg-path-parser.cpp"
+#line 1106 "svg-path-parser.cpp"
 	{
 	cs = svg_path_start;
 	}
@@ -1251,7 +1251,7 @@ void SVGPathParser::_parse(char const *str, char const *strend, bool finish)
     char const *start = NULL;
 
     
-#line 1255 "svg-path-parser.cpp"
+#line 1244 "svg-path-parser.cpp"
 	{
 	int _klen;
 	unsigned int _trans;
@@ -1445,7 +1445,7 @@ _match:
             _closePath();
         }
 	break;
-#line 1449 "svg-path-parser.cpp"
+#line 1421 "svg-path-parser.cpp"
 		}
 	}
 
@@ -1551,7 +1551,7 @@ _again:
             _closePath();
         }
 	break;
-#line 1555 "svg-path-parser.cpp"
+#line 1515 "svg-path-parser.cpp"
 		}
 	}
 	}
