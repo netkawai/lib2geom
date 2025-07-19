@@ -182,7 +182,6 @@ target_include_directories(2geom
     PRIVATE
         $<BUILD_INTERFACE:${2GEOM_INCLUDE_DIR}/2geom>
     PUBLIC
-        ${GLIB_INCLUDE_DIRS}
         ${GSL_INCLUDE_DIRS}
         ${CAIRO_INCLUDE_DIRS}
         ${DoubleConversion_INCLUDE_DIRS}
@@ -195,7 +194,6 @@ target_include_directories(2geom SYSTEM
 
 target_link_libraries(2geom
     PUBLIC
-        ${GLIB_LINK_LIBRARIES}
         ${GSL_LINK_LIBRARIES}
         ${CAIRO_LINK_LIBRARIES}
         ${DoubleConversion_LIBRARIES}

@@ -33,7 +33,6 @@
 #ifndef LIB2GEOM_SEEN_SVG_PATH_PARSER_H
 #define LIB2GEOM_SEEN_SVG_PATH_PARSER_H
 
-#include <iostream>
 #include <iterator>
 #include <stdexcept>
 #include <vector>

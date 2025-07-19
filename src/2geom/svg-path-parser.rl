@@ -33,7 +33,6 @@
 #include <cstdio>
 #include <cmath>
 #include <vector>
-#include <glib.h>
 
 #include <2geom/point.h>
 #include <2geom/svg-path-parser.h>
@@ -213,11 +212,11 @@ void SVGPathParser::_parse(char const *str, char const *strend, bool finish)
         action push_number {
             if (start) {
                 std::string buf(start, p);
-                _push(g_ascii_strtod(buf.c_str(), NULL));
+                _push(parse_coord(buf));
                 start = NULL;
             } else {
                 std::string buf(str, p);
-                _push(g_ascii_strtod((_number_part + buf).c_str(), NULL));
+                _push(parse_coord(_number_part + buf));
                 _number_part.clear();
             }
         }
