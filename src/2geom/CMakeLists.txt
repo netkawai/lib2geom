@@ -56,6 +56,8 @@ add_library(2geom ${LIB_TYPE}
 
     intersection-graph.cpp
 
+    geometric-intersection.cpp
+
     line.cpp
 
     nearest-time.cpp

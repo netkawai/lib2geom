@@ -42,6 +42,8 @@ private:
     using boost_interval = boost::numeric::interval<Coord>;
     boost_interval _interval;
 
+    const boost_interval& toBoost() const { return _interval; }
+
 public:
     ArithmeticInterval() = default;
 
@@ -191,29 +193,21 @@ public:
         _interval /= scalar;
         return *this;
     }
+
+    friend ArithmeticInterval sqrt(ArithmeticInterval const &a);
+
+    friend ArithmeticInterval abs(ArithmeticInterval const &a);
+
+    friend ArithmeticInterval max(ArithmeticInterval const &a, ArithmeticInterval const &b);
+
+    friend ArithmeticInterval min(ArithmeticInterval const &a, ArithmeticInterval const &b);
+
+    friend ArithmeticInterval max(ArithmeticInterval const &a, Coord b);
+
+    friend ArithmeticInterval min(ArithmeticInterval const &a, Coord b);
+
+    friend ArithmeticInterval square(ArithmeticInterval const &a);
 };
-
-// Non-member arithmetic operators
-
-inline ArithmeticInterval operator+(Coord scalar, const ArithmeticInterval& interval) {
-    return interval + scalar;
-}
-
-inline ArithmeticInterval operator-(Coord scalar, const ArithmeticInterval& interval) {
-    ArithmeticInterval result(scalar);
-    result -= interval;
-    return result;
-}
-
-inline ArithmeticInterval operator*(Coord scalar, const ArithmeticInterval& interval) {
-    return interval * scalar;
-}
-
-inline ArithmeticInterval operator/(Coord scalar, const ArithmeticInterval& interval) {
-    ArithmeticInterval result(scalar);
-    result /= interval;
-    return result;
-}
 
 } // namespace Geom
 

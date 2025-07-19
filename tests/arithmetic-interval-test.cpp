@@ -31,6 +31,7 @@
  */
 
 #include <gtest/gtest.h>
+#include <2geom/arithmetic-interval-utils.h>
 #include <2geom/arithmetic-interval.h>
 #include <cmath>
 
