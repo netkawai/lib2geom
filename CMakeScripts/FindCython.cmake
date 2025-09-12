@@ -22,7 +22,7 @@
 # limitations under the License.
 #=============================================================================
 
-find_program( CYTHON_EXECUTABLE NAMES cython cython.py 
+find_program( CYTHON_EXECUTABLE NAMES cython cython.py cython3 
               PATHS $ENV{PYTHON_PATH}\\Lib\\site-packages ${PYTHON_PATH}\\Lib\\site-packages)
 
 include( FindPackageHandleStandardArgs )
