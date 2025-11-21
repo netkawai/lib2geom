@@ -17,7 +17,7 @@ IF(2GEOM_PERFORMANCE_TESTS)
         ADD_EXECUTABLE(${source} ${source}.cpp)
         target_link_libraries(${source} 2Geom::2geom)
         add_dependencies(perf ${source})
-        add_custom_command(TARGET perf COMMAND ${source})
+        add_custom_command(TARGET perf POST_BUILD COMMAND ${source})
     ENDFOREACH(source)
 ENDIF()
 
