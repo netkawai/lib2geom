@@ -14,7 +14,7 @@ if(RAGEL_PROGRAM)
                        WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
                        COMMENT "Generating ${SVG_PARSER_CPP} with ragel")
 else()
-    message(STATUS "Ragel NOT found. Using stale ${SVG_PARSER_CPP}.")
+    message(STATUS "Ragel NOT found. If you are a developer, you cannot edit ${SVG_PARSER_RL}.")
 endif()
 
 add_custom_command(OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/${SVG_PARSER_CPP}"
@@ -26,7 +26,9 @@ add_custom_command(OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/${SVG_PARSER_CPP}"
                    DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/${SVG_PARSER_CPP}"
                    COMMENT "Rewriting #line markers in ${SVG_PARSER_CPP}")
 
-add_library(2geom ${LIB_TYPE}
+add_library(2geom ${LIB_TYPE})
+
+target_sources(2geom PRIVATE
     # sources
     affine.cpp
 
@@ -177,13 +179,6 @@ add_library(2geom ${LIB_TYPE}
 )
 
 # make lib for 2geom
-target_include_directories(2geom
-    PRIVATE
-        $<BUILD_INTERFACE:${2GEOM_INCLUDE_DIR}/2geom>
-    PUBLIC
-        ${GSL_INCLUDE_DIRS}
-        ${DoubleConversion_INCLUDE_DIRS}
-    )
 target_include_directories(2geom SYSTEM
     PUBLIC
         $<BUILD_INTERFACE:${2GEOM_INCLUDE_DIR}>
@@ -191,9 +186,10 @@ target_include_directories(2geom SYSTEM
     )
 
 target_link_libraries(2geom
+    PRIVATE
+        GSL::gsl
+        double-conversion::double-conversion
     PUBLIC
-        ${GSL_LINK_LIBRARIES}
-        ${DoubleConversion_LIBRARIES}
         Boost::headers
     )
 

@@ -34,15 +34,15 @@ include(CheckCXXSourceCompiles)
 
 # Find dependencies
 find_package(Boost 1.60 CONFIG REQUIRED)
-find_package(DoubleConversion REQUIRED)
+find_package(double-conversion CONFIG REQUIRED)
 find_package(PkgConfig REQUIRED)
 find_package(Cython)
 find_package(Threads)
-pkg_check_modules(GTK4 gtk4)
-pkg_check_modules(GLIB REQUIRED glib-2.0)
-pkg_check_modules(GSL REQUIRED gsl)
+find_package(GSL REQUIRED)
+pkg_check_modules(GTK IMPORTED_TARGET gtk4)
+pkg_check_modules(GLIB IMPORTED_TARGET REQUIRED glib-2.0)
 
-if (CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
     set(2GEOM_STANDALONE TRUE)
 endif()
 
@@ -50,7 +50,7 @@ check_cxx_source_compiles("#include <math.h>\nint main() { double a=0.5,b=0.5,c=
 if(HAVE_SINCOS)
     add_definitions(-DHAVE_SINCOS)
 endif()
-if(GSL_FOUND)
+if(TARGET GSL::gsl)
     add_definitions(-DHAVE_GSL)
 endif()
 if(PYCAIRO_FOUND)
@@ -59,7 +59,7 @@ endif()
 
 option(2GEOM_TESTING "Build tests" "${2GEOM_STANDALONE}")
 
-if (2GEOM_TESTING)
+if(2GEOM_TESTING)
     enable_testing()
     add_subdirectory(tests)
 endif()

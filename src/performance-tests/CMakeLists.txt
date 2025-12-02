@@ -15,7 +15,7 @@ OPTION(2GEOM_PERFORMANCE_TESTS
 IF(2GEOM_PERFORMANCE_TESTS)
     FOREACH(source ${2GEOM_PERFORMANCE_TESTS_SRC})
         ADD_EXECUTABLE(${source} ${source}.cpp)
-        target_link_libraries(${source} 2Geom::2geom)
+        target_link_libraries(${source} 2Geom::2geom PkgConfig::GLIB)
         add_dependencies(perf ${source})
         add_custom_command(TARGET perf POST_BUILD COMMAND ${source})
     ENDFOREACH(source)
