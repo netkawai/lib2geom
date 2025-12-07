@@ -36,7 +36,6 @@ add_library(2geom ${LIB_TYPE}
     bezier-curve.cpp
     bezier-utils.cpp
 
-    cairo-path-sink.cpp
     circle.cpp
     concepts.cpp
     conicsec.cpp
@@ -183,7 +182,6 @@ target_include_directories(2geom
         $<BUILD_INTERFACE:${2GEOM_INCLUDE_DIR}/2geom>
     PUBLIC
         ${GSL_INCLUDE_DIRS}
-        ${CAIRO_INCLUDE_DIRS}
         ${DoubleConversion_INCLUDE_DIRS}
     )
 target_include_directories(2geom SYSTEM
@@ -195,7 +193,6 @@ target_include_directories(2geom SYSTEM
 target_link_libraries(2geom
     PUBLIC
         ${GSL_LINK_LIBRARIES}
-        ${CAIRO_LINK_LIBRARIES}
         ${DoubleConversion_LIBRARIES}
         Boost::headers
     )
