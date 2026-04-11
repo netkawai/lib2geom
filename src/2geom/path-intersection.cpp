@@ -310,7 +310,7 @@ void mono_intersect(Curve const &A, double Al, double Ah,
     Rect Ar = Rect(A0, A1), Br = Rect(B0, B1);
     if(!Ar.intersects(Br) || A0 == A1 || B0 == B1) return;
 
-    if(depth > 12 || (Ar.maxExtent() < tol && Ar.maxExtent() < tol)) {
+    if(depth > 12 || (Ar.maxExtent() < tol && Br.maxExtent() < tol)) {
         double tA, tB, c;
         if(linear_intersect(A.pointAt(Al), A.pointAt(Ah), 
                             B.pointAt(Bl), B.pointAt(Bh), 
@@ -353,7 +353,7 @@ void mono_pair(Path const &A, double Al, double Ah,
                Path const &B, double Bl, double Bh,
                Crossings &ret, double /*tol*/, unsigned depth = 0) {
     if( Al >= Ah || Bl >= Bh) return;
-    std::cout << " " << depth << "[" << Al << ", " << Ah << "]" << "[" << Bl << ", " << Bh << "]";
+    //std::cout << " " << depth << "[" << Al << ", " << Ah << "]" << "[" << Bl << ", " << Bh << "]";
 
     Point A0 = A.pointAt(Al), A1 = A.pointAt(Ah),
           B0 = B.pointAt(Bl), B1 = B.pointAt(Bh);
@@ -361,7 +361,7 @@ void mono_pair(Path const &A, double Al, double Ah,
     Rect Ar = Rect(A0, A1), Br = Rect(B0, B1);
     if(!Ar.intersects(Br) || A0 == A1 || B0 == B1) return;
 
-    if(depth > 12 || (Ar.maxExtent() < 0.1 && Ar.maxExtent() < 0.1)) {
+    if(depth > 12 || (Ar.maxExtent() < 0.1 && Br.maxExtent() < 0.1)) {
         double tA, tB, c;
         if(linear_intersect(A0, A1, B0, B1,
                             tA, tB, c)) {
