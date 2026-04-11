@@ -1,6 +1,6 @@
-// SPDX-License-Identifier: LGPL-2.1-only OR MPL-1.1
 
 #line 1 "svg-path-parser.rl"
+// SPDX-License-Identifier: LGPL-2.1-only OR MPL-1.1
 /**
  * \file
  * \brief parse SVG path specifications
@@ -20,7 +20,7 @@
 namespace Geom {
 
 
-#line 44 "svg-path-parser.cpp"
+#line 21 "svg-path-parser.cpp"
 static const char _svg_path_actions[] = {
 	0, 1, 0, 1, 1, 1, 2, 1, 
 	3, 1, 4, 1, 5, 1, 15, 2, 
@@ -1059,7 +1059,7 @@ static const int svg_path_first_final = 234;
 static const int svg_path_en_main = 234;
 
 
-#line 46 "svg-path-parser.rl"
+#line 23 "svg-path-parser.rl"
 
 
 SVGPathParser::SVGPathParser(PathSink &sink)
@@ -1085,12 +1085,12 @@ void SVGPathParser::reset() {
     _curve = NULL;
 
     
-#line 1105 "svg-path-parser.cpp"
+#line 1082 "svg-path-parser.cpp"
 	{
 	cs = svg_path_start;
 	}
 
-#line 72 "svg-path-parser.rl"
+#line 49 "svg-path-parser.rl"
 
 }
 
@@ -1227,7 +1227,7 @@ void SVGPathParser::_parse(char const *str, char const *strend, bool finish)
     char const *start = NULL;
 
     
-#line 1243 "svg-path-parser.cpp"
+#line 1220 "svg-path-parser.cpp"
 	{
 	int _klen;
 	unsigned int _trans;
@@ -1302,13 +1302,13 @@ _match:
 		switch ( *_acts++ )
 		{
 	case 0:
-#line 208 "svg-path-parser.rl"
+#line 185 "svg-path-parser.rl"
 	{
             start = p;
         }
 	break;
 	case 1:
-#line 212 "svg-path-parser.rl"
+#line 189 "svg-path-parser.rl"
 	{
             if (start) {
                 std::string buf(start, p);
@@ -1322,56 +1322,56 @@ _match:
         }
 	break;
 	case 2:
-#line 224 "svg-path-parser.rl"
+#line 201 "svg-path-parser.rl"
 	{
             _push(1.0);
         }
 	break;
 	case 3:
-#line 228 "svg-path-parser.rl"
+#line 205 "svg-path-parser.rl"
 	{
             _push(0.0);
         }
 	break;
 	case 4:
-#line 232 "svg-path-parser.rl"
+#line 209 "svg-path-parser.rl"
 	{
             _absolute = true;
         }
 	break;
 	case 5:
-#line 236 "svg-path-parser.rl"
+#line 213 "svg-path-parser.rl"
 	{
             _absolute = false;
         }
 	break;
 	case 6:
-#line 240 "svg-path-parser.rl"
+#line 217 "svg-path-parser.rl"
 	{
             _moveto_was_absolute = _absolute;
             _moveTo(_pop_point());
         }
 	break;
 	case 7:
-#line 245 "svg-path-parser.rl"
+#line 222 "svg-path-parser.rl"
 	{
             _lineTo(_pop_point());
         }
 	break;
 	case 8:
-#line 249 "svg-path-parser.rl"
+#line 226 "svg-path-parser.rl"
 	{
             _lineTo(Point(_pop_coord(X), _current[Y]));
         }
 	break;
 	case 9:
-#line 253 "svg-path-parser.rl"
+#line 230 "svg-path-parser.rl"
 	{
             _lineTo(Point(_current[X], _pop_coord(Y)));
         }
 	break;
 	case 10:
-#line 257 "svg-path-parser.rl"
+#line 234 "svg-path-parser.rl"
 	{
             Point p = _pop_point();
             Point c1 = _pop_point();
@@ -1380,7 +1380,7 @@ _match:
         }
 	break;
 	case 11:
-#line 264 "svg-path-parser.rl"
+#line 241 "svg-path-parser.rl"
 	{
             Point p = _pop_point();
             Point c1 = _pop_point();
@@ -1388,7 +1388,7 @@ _match:
         }
 	break;
 	case 12:
-#line 270 "svg-path-parser.rl"
+#line 247 "svg-path-parser.rl"
 	{
             Point p = _pop_point();
             Point c = _pop_point();
@@ -1396,14 +1396,14 @@ _match:
         }
 	break;
 	case 13:
-#line 276 "svg-path-parser.rl"
+#line 253 "svg-path-parser.rl"
 	{
             Point p = _pop_point();
             _quadTo(_quad_tangent, p);
         }
 	break;
 	case 14:
-#line 281 "svg-path-parser.rl"
+#line 258 "svg-path-parser.rl"
 	{
             Point point = _pop_point();
             bool sweep = _pop_flag();
@@ -1416,12 +1416,12 @@ _match:
         }
 	break;
 	case 15:
-#line 292 "svg-path-parser.rl"
+#line 269 "svg-path-parser.rl"
 	{
             _closePath();
         }
 	break;
-#line 1420 "svg-path-parser.cpp"
+#line 1397 "svg-path-parser.cpp"
 		}
 	}
 
@@ -1438,7 +1438,7 @@ _again:
 	while ( __nacts-- > 0 ) {
 		switch ( *__acts++ ) {
 	case 1:
-#line 212 "svg-path-parser.rl"
+#line 189 "svg-path-parser.rl"
 	{
             if (start) {
                 std::string buf(start, p);
@@ -1452,32 +1452,32 @@ _again:
         }
 	break;
 	case 6:
-#line 240 "svg-path-parser.rl"
+#line 217 "svg-path-parser.rl"
 	{
             _moveto_was_absolute = _absolute;
             _moveTo(_pop_point());
         }
 	break;
 	case 7:
-#line 245 "svg-path-parser.rl"
+#line 222 "svg-path-parser.rl"
 	{
             _lineTo(_pop_point());
         }
 	break;
 	case 8:
-#line 249 "svg-path-parser.rl"
+#line 226 "svg-path-parser.rl"
 	{
             _lineTo(Point(_pop_coord(X), _current[Y]));
         }
 	break;
 	case 9:
-#line 253 "svg-path-parser.rl"
+#line 230 "svg-path-parser.rl"
 	{
             _lineTo(Point(_current[X], _pop_coord(Y)));
         }
 	break;
 	case 10:
-#line 257 "svg-path-parser.rl"
+#line 234 "svg-path-parser.rl"
 	{
             Point p = _pop_point();
             Point c1 = _pop_point();
@@ -1486,7 +1486,7 @@ _again:
         }
 	break;
 	case 11:
-#line 264 "svg-path-parser.rl"
+#line 241 "svg-path-parser.rl"
 	{
             Point p = _pop_point();
             Point c1 = _pop_point();
@@ -1494,7 +1494,7 @@ _again:
         }
 	break;
 	case 12:
-#line 270 "svg-path-parser.rl"
+#line 247 "svg-path-parser.rl"
 	{
             Point p = _pop_point();
             Point c = _pop_point();
@@ -1502,14 +1502,14 @@ _again:
         }
 	break;
 	case 13:
-#line 276 "svg-path-parser.rl"
+#line 253 "svg-path-parser.rl"
 	{
             Point p = _pop_point();
             _quadTo(_quad_tangent, p);
         }
 	break;
 	case 14:
-#line 281 "svg-path-parser.rl"
+#line 258 "svg-path-parser.rl"
 	{
             Point point = _pop_point();
             bool sweep = _pop_flag();
@@ -1522,12 +1522,12 @@ _again:
         }
 	break;
 	case 15:
-#line 292 "svg-path-parser.rl"
+#line 269 "svg-path-parser.rl"
 	{
             _closePath();
         }
 	break;
-#line 1514 "svg-path-parser.cpp"
+#line 1491 "svg-path-parser.cpp"
 		}
 	}
 	}
@@ -1535,7 +1535,7 @@ _again:
 	_out: {}
 	}
 
-#line 434 "svg-path-parser.rl"
+#line 411 "svg-path-parser.rl"
 
 
     if (finish) {
