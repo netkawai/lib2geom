@@ -333,6 +333,28 @@ TEST(EllipseTest, UnitTangentAt) {
     EXPECT_near(b.unitTangentAt(3*M_PI/2), Point(M_SQRT2/2, M_SQRT2/2), 1e-12);
 }
 
+TEST(EllipseTest, PointAndDerivatives)
+{
+    auto const ellipse = Ellipse{Point{3, 2}, {4, 5}, M_PI / 7};
+
+    constexpr int N = 10;
+    constexpr double ta = 0.3;
+    constexpr double tb = 0.7;
+    constexpr double dt = tb - ta;
+
+    auto const taylor_series = ellipse.pointAndDerivatives(ta, N);
+    ASSERT_EQ(taylor_series.size(), N + 1);
+
+    Point pt;
+    double coeff = 1.0;
+    for (int i = 0; i <= N; i++) {
+        pt += taylor_series[i] * coeff;
+        coeff *= dt / (i + 1);
+    }
+
+    EXPECT_near(pt, ellipse.pointAt(tb), 1e-10);
+}
+
 TEST(EllipseTest, Bounds)
 {
     // Create example ellipses

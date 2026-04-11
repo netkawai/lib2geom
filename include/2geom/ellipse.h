@@ -179,6 +179,15 @@ public:
     /// Get the value of the derivative at time t normalized to unit length.
     Point unitTangentAt(Coord t) const;
 
+    /** @brief Evaluate the curve and its derivatives.
+     * This will return a vector that contains the value of the curve and the specified number
+     * of derivatives.
+     * @param t Time value
+     * @param n The number of derivatives to compute
+     * @return Vector of \f$n+1\f$ elements of the form \f$[\mathbf{C}(t),
+        \mathbf{C}'(t), \mathbf{C}''(t), \ldots]\f$ */
+    std::vector<Point> pointAndDerivatives(Coord t, unsigned int n) const;
+
     /// Check whether the ellipse contains the given point.
     bool contains(Point const &p) const;
 

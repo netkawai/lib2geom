@@ -381,6 +381,28 @@ Point Ellipse::unitTangentAt(Coord t) const
     return p;
 }
 
+std::vector<Point> Ellipse::pointAndDerivatives(Coord t, unsigned int n) const
+{
+    std::vector<Point> result;
+    result.resize(n + 1);
+
+    auto const trans = Rotate(t) * Scale(_rays) * Rotate(_angle);
+
+    result[0] = trans.xAxis();
+
+    if (n >= 1) {
+        result[1] = trans.yAxis();
+    }
+
+    for (unsigned i = 2; i <= n; i++) {
+        result[i] = -result[i - 2];
+    }
+
+    result[0] += _center;
+
+    return result;
+}
+
 bool Ellipse::contains(Point const &p) const
 {
     Point tp = p * inverseUnitCircleTransform();

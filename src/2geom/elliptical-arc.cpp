@@ -257,7 +257,6 @@ Curve *EllipticalArc::derivative() const
     return result;
 }
 
-
 std::vector<Point>
 EllipticalArc::pointAndDerivatives(Coord t, unsigned int n) const
 {
@@ -265,32 +264,15 @@ EllipticalArc::pointAndDerivatives(Coord t, unsigned int n) const
         return chord().pointAndDerivatives(t, n);
     }
 
-    unsigned int nn = n+1; // nn represents the size of the result vector.
-    std::vector<Point> result;
-    result.reserve(nn);
-    double angle = angleAt(t);
-    std::unique_ptr<EllipticalArc> ea( static_cast<EllipticalArc*>(duplicate()) );
-    ea->_ellipse.setCenter(0, 0);
-    unsigned int m = std::min(nn, 4u);
-    for ( unsigned int i = 0; i < m; ++i )
-    {
-        result.push_back( ea->pointAtAngle(angle) );
-        angle += (sweep() ? M_PI/2 : -M_PI/2);
-        if ( !(angle < 2*M_PI) ) angle -= 2*M_PI;
+    auto result = _ellipse.pointAndDerivatives(angleAt(t), n);
+
+    auto const dt = _angles.sweepAngle();
+    auto pow = 1.0;
+    for (auto &term : result) {
+        term *= pow;
+        pow *= dt;
     }
-    m = nn / 4;
-    for ( unsigned int i = 1; i < m; ++i )
-    {
-        for ( unsigned int j = 0; j < 4; ++j )
-            result.push_back( result[j] );
-    }
-    m = nn - 4 * m;
-    for ( unsigned int i = 0; i < m; ++i )
-    {
-        result.push_back( result[i] );
-    }
-    if ( !result.empty() ) // nn != 0
-        result[0] = pointAtAngle(angle);
+
     return result;
 }
 
