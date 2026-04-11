@@ -153,6 +153,10 @@ public:
     };
 };
 
+Point operator*(IntPoint const &pt, Coord c);
+Point operator*(Coord c, IntPoint const &pt);
+Point operator/(IntPoint const &pt, Coord c);
+
 template<> struct IntPoint::LexLess<X> {
     bool operator()(IntPoint const &a, IntPoint const &b) const {
         return a[X] < b[X] || (a[X] == b[X] && a[Y] < b[Y]);

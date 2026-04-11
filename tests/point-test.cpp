@@ -85,6 +85,12 @@ TEST(PointTest, IntPointCtors) {
     EXPECT_EQ(a, IntPoint(0, 0));
 }
 
+TEST(PointTest, IntPointScalarOps) {
+    EXPECT_EQ(IntPoint(2, 4) * 0.25, Point(0.5, 1.0));
+    EXPECT_EQ(0.25 * IntPoint(2, 4), Point(0.5, 1.0));
+    EXPECT_EQ(IntPoint(2, 4) / 4.0, Point(0.5, 1.0));
+}
+
 template <typename PointType>
 constexpr bool structured_binding_test()
 {

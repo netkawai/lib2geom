@@ -237,6 +237,18 @@ std::ostream &operator<<(std::ostream &out, Geom::Point const &p)
                       << format_coord_nice(p[Y]) << ")";
 }
 
+Point operator*(IntPoint const &pt, Coord c) {
+    return Point{pt} * c;
+}
+
+Point operator*(Coord c, IntPoint const &pt) {
+    return pt * c;
+}
+
+Point operator/(IntPoint const &pt, Coord c) {
+    return Point{pt} / c;
+}
+
 } // namespace Geom
 
 /*
