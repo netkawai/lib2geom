@@ -1,10 +1,10 @@
-cmake_minimum_required(VERSION 3.1)
-project(test_dep_2geom CXX C)
-set(CMAKE_CXX_STANDARD 17)
+cmake_minimum_required(VERSION 3.12)
+project(test_dep_2geom CXX)
+set(CMAKE_CXX_STANDARD 20)
 
 option(2GEOM_AS_SUBPROJECT "include 2geom as subproject" OFF)
 
-if (2GEOM_AS_SUBPROJECT)
+if(2GEOM_AS_SUBPROJECT)
     message("Using 2geom as subdirectory")
     set(2GEOM_BUILD_SHARED ON CACHE BOOL "Build 2geom shared version")
     add_subdirectory("../../" 2geom)
