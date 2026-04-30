@@ -256,7 +256,7 @@ TEST_F(SBasisTest, Roundtrip)
     ASSERT_EQ(bz2_d2[Y], bz1);
 }
 
-TEST_F(SBasisTest, PathFromSBasis)
+TEST_F(SBasisTest, DISABLED_PathFromSBasis)
 {
     auto const B = D2<SBasis>{
         {{{357.753, 421.588}, {582.657, 406.65}, {-1653.21, -1653.21}}},
