@@ -77,34 +77,13 @@ IF(2GEOM_CYTHON_BINDINGS)
 
         cython_add_module( _cy_conicsection _cy_conicsection.pyx)
 
-        target_link_libraries(_cy_primitives
-            #TODO! linking to static lib2geom.a gives -fPIC error, to compile 
-            #you have to enable building dynamic library in cmake . -i
-            gsl gslcblas 2geom
-        )
-        target_link_libraries(_cy_rectangle
-            gsl gslcblas 2geom
-        )
-
-        target_link_libraries(_cy_affine
-            gsl gslcblas 2geom
-        )
-
-        target_link_libraries(_cy_curves
-            gsl gslcblas 2geom
-        )
-
-        target_link_libraries(_cy_path
-            gsl gslcblas 2geom
-        )
-
-        #~ target_link_libraries(_cy_shape
-            #~ gsl gslcblas 2geom
-        #~ )
-
-        target_link_libraries(_cy_conicsection
-            gsl gslcblas 2geom
-        )
+        target_link_libraries(_cy_primitives 2geom)
+        target_link_libraries(_cy_rectangle 2geom)
+        target_link_libraries(_cy_affine 2geom)
+        target_link_libraries(_cy_curves 2geom)
+        target_link_libraries(_cy_path 2geom)
+        #~ target_link_libraries(_cy_shape 2geom)
+        target_link_libraries(_cy_conicsection 2geom)
 
         cython_add_module( cy2geom cy2geom.pyx)
 

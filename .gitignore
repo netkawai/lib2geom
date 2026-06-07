@@ -40,3 +40,9 @@ install_manifest.txt
 *.pyd
 *.tar.bz2
 *.sig
+
+# Additional
+gsl_download_tmp/
+opencode.json
+*.o
+

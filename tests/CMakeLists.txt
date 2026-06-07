@@ -41,13 +41,13 @@ line-segment-intersection-test
 
 foreach(source ${2GEOM_GTESTS_SRC})
     add_executable(${source} ${source}.cpp)
-    target_link_libraries(${source} 2geom GTest::Main GSL::gsl PkgConfig::GLIB)
+    target_link_libraries(${source} 2geom GTest::Main PkgConfig::GLIB)
     add_test(NAME ${source} COMMAND ${source})
 endforeach()
 
 foreach(source ${2GEOM_TESTS_SRC})
     add_executable(${source} ${source}.cpp)
-    target_link_libraries(${source} 2geom GTest::GTest GSL::gsl PkgConfig::GLIB)
+    target_link_libraries(${source} 2geom GTest::GTest PkgConfig::GLIB)
     add_test(NAME ${source} COMMAND ${source})
 endforeach(source)
 

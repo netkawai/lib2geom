@@ -1,3 +1,9 @@
+## This is my personal modification of lib2geom for AI testing
+
+Please go to https://gitlab.com/inkscape/lib2geom.git
+This repo is not official nor recognized modification from the upstream.
+Just for my personal use.
+
 # 2Geom: easy 2D graphics library
 
 ## What is this?

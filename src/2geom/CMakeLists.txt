@@ -97,6 +97,7 @@ target_sources(2geom PRIVATE
     transforms.cpp
 
     utils.cpp
+    gsl_stub.c
 
     # headers (for IDE support only)
     # private:
@@ -187,8 +188,8 @@ target_include_directories(2geom SYSTEM
 
 target_link_libraries(2geom
     PRIVATE
-        GSL::gsl
         double-conversion::double-conversion
+
     PUBLIC
         Boost::headers
     )
